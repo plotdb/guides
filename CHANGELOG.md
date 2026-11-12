@@ -2,6 +2,9 @@
 
 ## master
 
+ - 新增 `10.production-devops.md`：production 主機的資訊與維運記錄集中在 autoops repo，不分散在各專案；
+   並說明 server 以 screen 執行的配置 ( 每站一個 screen、window 0 跑 server、以 web 執行 )，
+   以及重開機後 screen 不會自己起來，要用 autoops 裡各主機的 script 重建
  - version-control: 新增「Branch 與 Worktree」—— `dev/<topic>` branch，並行工作時用 worktree，
    一律放在 repo 內的 `.worktree/<branch>`。放兄弟目錄容易遺留成 detached HEAD 加上未 commit 的
    變更，事後分不清與正式 branch 是否一致。也記下 `.gitignore` 要每個 branch 都有，否則切回 master
