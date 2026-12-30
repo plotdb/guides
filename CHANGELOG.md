@@ -2,6 +2,9 @@
 
 ## master
 
+ - production-devops: 新增「健康檢查繞過 Cloudflare」—— 經 Cloudflare 的監測常被 challenge 擋成 403,
+   改成監測直接打主機 IP 並帶 Host header, nginx 的 80 server 只開放 `/d/health`, 其餘 301 轉 https,
+   fallback 不加例外 ( 444 / `ssl_reject_handshake` ). 也記下前面有 LB 且走 HTTP:80 回源的站不能照套
  - 新增 `10.production-devops.md`：production 主機的資訊與維運記錄集中在 autoops repo，不分散在各專案；
    並說明 server 以 screen 執行的配置 ( 每站一個 screen、window 0 跑 server、以 web 執行 )，
    以及重開機後 screen 不會自己起來，要用 autoops 裡各主機的 script 重建
